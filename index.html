@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>OS 플래너 – 먼슬리 & 위클리</title>
+<meta name="claude:search" content="1년용 먼슬리 & 위클리 종이 플래너를 웹으로 옮긴 페이지입니다. 365 타임라인, 먼슬리, 먼슬리 내비게이션(목표·루틴 트래커·회고), 위클리 속지를 탭으로 오가며 직접 적어 넣을 수 있고, 내용은 브라우저에 저장됩니다. 연한 세이지 그린 톤의 미니멀 다이어리 스타일입니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5ef;--paper:#fff;--ink:#222;--mute:#999;--line:#d4d6d0;--soft:#e6e8e0;--accent:#d9dfb8;--accent-ink:#4a5230;--hand:'Gaegu','Nanum Pen Script',cursive;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1d18;--paper:#25271f;--ink:#e8e9e1;--mute:#8b8e82;--line:#45483c;--soft:#34372c;--accent:#4a5230;--accent-ink:#e3e8c4}}
+:root[data-theme="dark"]{--bg:#1b1d18;--paper:#25271f;--ink:#e8e9e1;--mute:#8b8e82;--line:#45483c;--soft:#34372c;--accent:#4a5230;--accent-ink:#e3e8c4}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Helvetica Neue',Arial,'Noto Sans KR',sans-serif;font-size:13px}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 18px}
+h1{margin:0;font-size:15px;letter-spacing:.14em;font-weight:800}
+h1 small{display:block;font-weight:400;letter-spacing:.08em;color:var(--mute);font-size:10px;margin-top:2px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+button,select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.bar{display:flex;gap:8px;align-items:center;padding:0 18px 12px;flex-wrap:wrap}
+.bar b{min-width:150px;text-align:center;letter-spacing:.06em}
+.wrap{overflow-x:auto;padding:0 18px 40px}
+.spread{min-width:920px;max-width:1500px;margin:0 auto;background:var(--paper);border-radius:18px;box-shadow:0 6px 24px rgba(0,0,0,.14);padding:20px 22px;position:relative}
+.spread.two{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.spread.two>.pg{padding:0 14px}
+.spread.two>.pg+.pg{border-left:1px solid var(--line)}
+.lab{font-size:10px;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+textarea,input.t{width:100%;border:0;background:transparent;color:var(--ink);font-family:var(--hand);font-size:17px;line-height:1.25;resize:none;outline:0;padding:2px 4px;display:block}
+textarea:focus,input.t:focus{background:var(--soft)}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line)}
+.tl .h{text-align:center;padding:8px 0;border-bottom:1px solid var(--line);border-left:1px solid var(--line)}
+.tl .c{display:flex;align-items:center;border-bottom:1px solid var(--soft);border-left:1px solid var(--line);min-height:26px}
+.tl .c i{font-style:normal;font-size:9px;color:var(--mute);width:16px;text-align:center;flex:none}
+.tl .c.x{background:repeating-linear-gradient(45deg,transparent 0 4px,var(--soft) 4px 5px)}
+.tl .c input{font-size:15px;padding:0 2px}
+/* calendar-like grids */
+.cal{display:grid;grid-template-columns:1.1fr repeat(7,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cal .h{padding:8px 6px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);display:flex;justify-content:space-between;color:var(--mute);font-size:10px;letter-spacing:.08em}
+.cal .h:first-child{border-left:0}
+.cal .h:nth-child(5){border-left:2px solid var(--line)}
+.cal .cell,.cal .side{border-left:1px solid var(--line);border-bottom:1px solid var(--line);position:relative}
+.cal .side{border-left:0}
+.cal .cell.sp{border-left:2px solid var(--line)}
+.cal .cell.off{background:var(--soft);opacity:.5}
+.cal .n{position:absolute;top:4px;right:6px;font-size:10px;color:var(--mute)}
+.cal .cell.today .n{background:var(--accent);color:var(--accent-ink);border-radius:9px;padding:0 6px;font-weight:700}
+.mcell textarea{height:104px;padding-top:18px}
+.side textarea{height:100%;min-height:100px;font-size:18px}
+.dash textarea{height:135px;background-image:repeating-linear-gradient(transparent 0 26px,var(--line) 26px 27px);background-size:100% 27px;line-height:27px;font-size:16px;padding:0 4px}
+.dash textarea:focus{background-color:var(--soft)}
+.dash .cell{border-bottom:1px solid var(--mute)}
+.secname{width:100%;font-weight:700;font-size:13px;letter-spacing:.04em;font-family:inherit;padding:8px 6px 0}
+/* navigation */
+.blk{border-top:1px solid var(--line);padding:6px 0 14px}
+.two2{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.two2>div{display:flex;align-items:center;gap:6px;padding:4px 6px;border-bottom:0}
+.two2>div input{flex:1}
+.trk{display:grid;grid-template-columns:repeat(31,1fr) 1.9fr;border-top:1px solid var(--line);margin-top:6px}
+.trk div{border-left:1px solid var(--soft);text-align:center;font-size:9px;color:var(--mute);padding-top:2px}
+.trk button{border:0;border-left:1px solid var(--soft);border-radius:0;background:transparent;height:24px;padding:0;font-size:15px;color:var(--accent-ink)}
+.trk .tot{font-size:13px;font-family:var(--hand);color:var(--ink);text-align:center;border-left:1px solid var(--soft);line-height:24px}
+.rv{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.rv .q{padding:8px 8px 4px;border-bottom:1px solid var(--line);border-left:1px solid var(--line)}
+.rv .q:nth-child(odd){border-left:0}
+.rv .q textarea{height:140px}
+.rv .q .lab{text-transform:none;letter-spacing:0;line-height:1.4;margin-bottom:3px;min-height:28px}
+.hint{text-align:center;color:var(--mute);font-size:11px;padding:0 18px 24px}
+</style>
+</head>
+<body>
+<header>
+  <h1>OS PLANNER<small>SMALL SYSTEMS, BIG CHANGES · MONTHLY & WEEKLY PLAN</small></h1>
+  <nav id="tabs"></nav>
+</header>
+<div class="bar" id="bar"></div>
+<div class="wrap"><div id="app"></div></div>
+<div class="hint">입력한 내용은 이 브라우저에 자동 저장돼요. 표 안을 눌러 바로 적어보세요.</div>
+<script>
+const MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+const DOW=['MON','TUE','WED','THU','FRI','SAT','SUN'];
+const TABS=[['tl','365 TIMELINE'],['mo','MONTHLY'],['nv','NAVIGATION'],['wk','WEEKLY']];
+const Q=['이번 달에 감사했던 일 3가지를 적어보세요.','이번 달에 잘했던 것 중, 다음 달에도 꾸준히 이어가고 싶은 것은 무엇인가요?','이번 달 계획 중 잘 이루어진 것과 아쉬움이 남는 것은 무엇인가요?','이번 달의 아쉬움을 반복하지 않기 위해, 다음 달에는 무엇을 바꿔야 할까요?','이번 달에 예상하지 못했던 변화나 새롭게 발견한 것이 있나요?','다음 달 가장 이루고 싶은 목표를 정하고, 해야 할 일의 우선순위를 정해보세요.'];
+let D={};
+try{D=JSON.parse(localStorage.getItem('osplanner')||'{}')||{}}catch(e){D={}}
+let timer;
+function save(){clearTimeout(timer);timer=setTimeout(()=>{try{localStorage.setItem('osplanner',JSON.stringify(D))}catch(e){}},300)}
+const now=new Date();
+const S={view:'mo',y:now.getFullYear(),m:now.getMonth(),w:mondayOf(now)};
+function mondayOf(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+const iso=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const dim=(y,m)=>new Date(y,m+1,0).getDate();
+const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const ta=(k,ph)=>`<textarea data-k="${k}" spellcheck="false"${ph?` placeholder="${ph}"`:''}>${esc(D[k])}</textarea>`;
+const inp=(k,cls)=>`<input class="t ${cls||''}" data-k="${k}" spellcheck="false" value="${esc(D[k]).replace(/"/g,'&quot;')}">`;
+const isToday=(y,m,d)=>now.getFullYear()==y&&now.getMonth()==m&&now.getDate()==d;
+
+function timeline(){
+  const page=(a)=>{let h='<div class="tl">';
+    for(let m=a;m<a+6;m++)h+=`<div class="h lab">${MON[m]}</div>`;
+    for(let d=1;d<=31;d++)for(let m=a;m<a+6;m++){
+      if(d>dim(S.y,m))h+='<div class="c x"></div>';
+      else h+=`<div class="c"><i>${d}</i>${inp(`t:${S.y}:${m}:${d}`)}</div>`}
+    return h+'</div>'};
+  return `<div class="spread two"><div class="pg">${page(0)}</div><div class="pg">${page(6)}</div></div>`}
+
+function monthly(){
+  const y=S.y,m=S.m,off=(new Date(y,m,1).getDay()+6)%7,n=dim(y,m),rows=Math.ceil((off+n)/7);
+  let h=`<div class="spread"><div class="cal"><div class="h"><span>${MON[m]} ${y}</span></div>`;
+  DOW.forEach(d=>h+=`<div class="h">${d}</div>`);
+  h+=`<div class="side" style="grid-row:2 / span ${rows}">${ta(`memo:${y}:${m}`,'이번 달 to-do / 메모')}</div>`;
+  for(let i=0;i<rows*7;i++){
+    const d=i-off+1,ok=d>=1&&d<=n,c=i%7;
+    h+=`<div class="cell mcell${c==3?' sp':''}${ok?'':' off'}${ok&&isToday(y,m,d)?' today':''}">${ok?`<span class="n">${d}</span>`+ta(`mo:${y}:${m}:${d}`):''}</div>`}
+  return h+'</div></div>'}
+
+function nav(){
+  const y=S.y,m=S.m;
+  let L=`<div class="pg"><div class="lab" style="padding:4px 6px 8px">MONTHLY NAVIGATION · ${MON[m]} ${y}</div>`;
+  for(let b=0;b<4;b++){
+    const k=f=>`n:${y}:${m}:${b}:${f}`;let tot=0,t='';
+    for(let d=1;d<=31;d++){const on=D[`c:${y}:${m}:${b}:${d}`];if(on&&d<=dim(y,m))tot++;t+=`<button data-c="${b}:${d}"${d>dim(y,m)?' disabled style="opacity:.2"':''}>${on?'○':''}</button>`}
+    let hd='';for(let d=1;d<=31;d++)hd+=`<div>${d}</div>`;
+    L+=`<div class="blk"><div class="two2"><div><span class="lab">MAIN GOAL :</span>${inp(k('g'))}</div><div><span class="lab">ROUTINE :</span>${inp(k('r'))}</div></div>
+    <div class="two2"><div><span class="lab">TOOLS / PREPARATION :</span>${inp(k('t'))}</div><div><span class="lab">BACKUP ACTION :</span>${inp(k('b'))}</div></div>
+    <div class="trk">${hd}<div>TOTAL</div>${t}<div class="tot" id="tot${b}">${tot}</div></div></div>`}
+  L+='</div>';
+  let R=`<div class="pg"><div class="two2" style="border:0"><div class="lab">REVIEW</div><div class="lab">NEXT STEPS</div></div><div class="rv">`;
+  Q.forEach((q,i)=>{const col=i%2?i:i; R+=`<div class="q"><div class="lab">${q}</div>${ta(`rv:${y}:${m}:${i}`)}</div>`});
+  R+='</div></div>';
+  return `<div class="spread two">${L}${R}</div>`}
+
+function weekly(){
+  const w=S.w,secs=['work','contents','routine'];
+  const wk=iso(w);
+  const mname=w.toLocaleString('en',{month:'long'});
+  let h=`<div class="spread"><div class="cal dash"><div class="h" style="font-family:var(--hand);font-size:17px;color:var(--ink);letter-spacing:0">${mname}</div>`;
+  for(let i=0;i<7;i++){const d=new Date(w);d.setDate(w.getDate()+i);h+=`<div class="h"><span>${DOW[i]}</span><span style="font-family:var(--hand);font-size:15px;color:var(--ink)">${d.getDate()}</span></div>`}
+  secs.forEach((s,si)=>{
+    h+=`<div class="side" style="border-bottom:${si==2?'0':'1px solid var(--mute)'}"><input class="t secname" data-k="sec:${si}" value="${esc(D['sec:'+si]||['① Work','② Contents','③ Routine'][si])}"><div style="height:calc(100% - 34px)">${ta(`wl:${wk}:${si}`,'이번 주 목표 / 중요 일정')}</div></div>`;
+    for(let i=0;i<7;i++)h+=`<div class="cell${i==3?' sp':''}" style="${si==2?'border-bottom:0':''}">${ta(`w:${wk}:${i}:${si}`)}</div>`});
+  return h+'</div></div>'}
+
+function bar(){
+  const bt=document.getElementById('bar');
+  const yrs=[];for(let y=now.getFullYear()-1;y<=now.getFullYear()+2;y++)yrs.push(`<option${y==S.y?' selected':''}>${y}</option>`);
+  let h='';
+  if(S.view=='tl')h=`<select id="ys">${yrs}</select>`;
+  else if(S.view=='wk'){const e=new Date(S.w);e.setDate(e.getDate()+6);h=`<button data-go="-7">‹</button><b>${S.w.getFullYear()}.${S.w.getMonth()+1}.${S.w.getDate()} – ${e.getMonth()+1}.${e.getDate()}</b><button data-go="7">›</button><button data-go="0">이번 주</button>`}
+  else h=`<button data-go="-1">‹</button><b>${S.y} · ${MON[S.m]}</b><button data-go="1">›</button><button data-go="0">이번 달</button><select id="ys">${yrs}</select>`;
+  bt.innerHTML=h;
+  const ys=document.getElementById('ys');if(ys)ys.onchange=()=>{S.y=+ys.value;render()}}
+
+function render(){
+  document.getElementById('tabs').innerHTML=TABS.map(([k,l])=>`<button class="${S.view==k?'on':''}" data-v="${k}">${l}</button>`).join('');
+  bar();
+  document.getElementById('app').innerHTML={tl:timeline,mo:monthly,nv:nav,wk:weekly}[S.view]()}
+
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){D[k]=e.target.value;save()}});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.v){S.view=b.dataset.v;render()}
+  else if(b.dataset.go!==undefined){
+    const g=+b.dataset.go;
+    if(S.view=='wk'){if(g==0)S.w=mondayOf(new Date());else{S.w=new Date(S.w);S.w.setDate(S.w.getDate()+g)}}
+    else{if(g==0){S.y=now.getFullYear();S.m=now.getMonth()}else{S.m+=g;if(S.m<0){S.m=11;S.y--}if(S.m>11){S.m=0;S.y++}}}
+    render()}
+  else if(b.dataset.c){
+    const [bl,d]=b.dataset.c.split(':'),k=`c:${S.y}:${S.m}:${bl}:${d}`;
+    D[k]=!D[k];b.textContent=D[k]?'○':'';
+    let t=0;for(let i=1;i<=dim(S.y,S.m);i++)if(D[`c:${S.y}:${S.m}:${bl}:${i}`])t++;
+    document.getElementById('tot'+bl).textContent=t;save()}
+});
+render();
+</script>
+</body>
+</html>
