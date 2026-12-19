@@ -3,13 +3,21 @@
 <head>
 <meta charset="utf-8">
 <title>OS 플래너 – 먼슬리 & 위클리</title>
-<meta name="claude:search" content="1년용 먼슬리 & 위클리 종이 플래너를 웹으로 옮긴 페이지입니다. 365 타임라인, 먼슬리, 먼슬리 내비게이션(목표·루틴 트래커·회고), 위클리 속지를 탭으로 오가며 직접 적어 넣을 수 있고, 내용은 브라우저에 저장됩니다. 연한 세이지 그린 톤의 미니멀 다이어리 스타일입니다.">
+<meta name="claude:search" content="1년용 먼슬리 & 위클리 종이 플래너를 웹으로 옮긴 페이지입니다. 365 타임라인, 먼슬리, 먼슬리 내비게이션(목표·루틴 트래커·회고), 위클리(Study·Work·Routine), 주간 프리 노트 탭이 있고, 형광펜·글자색·날짜 동그라미로 꾸밀 수 있습니다. 내용은 브라우저에 저장되며 연한 세이지 그린 톤의 미니멀 다이어리 스타일입니다.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c9d1a4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OS 플래너">
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
 <link href="https://fonts.googleapis.com/css2?family=Gaegu&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f4f5ef;--paper:#fff;--ink:#222;--mute:#999;--line:#d4d6d0;--soft:#e6e8e0;--accent:#d9dfb8;--accent-ink:#4a5230;--hand:'Gaegu','Nanum Pen Script',cursive;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1d18;--paper:#25271f;--ink:#e8e9e1;--mute:#8b8e82;--line:#45483c;--soft:#34372c;--accent:#4a5230;--accent-ink:#e3e8c4}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1d18;--paper:#25271f;--ink:#e8e9e1;--mute:#8b8e82;--line:#45483c;--soft:#34372c;--accent:#4a5230;--accent-ink:#e3e8c4}
+:root:not([data-theme="light"]) .ed [style*="background-color: rgb"]{color:#222}}
 :root[data-theme="dark"]{--bg:#1b1d18;--paper:#25271f;--ink:#e8e9e1;--mute:#8b8e82;--line:#45483c;--soft:#34372c;--accent:#4a5230;--accent-ink:#e3e8c4}
+:root[data-theme="dark"] .ed [style*="background-color: rgb"]{color:#222}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Helvetica Neue',Arial,'Noto Sans KR',sans-serif;font-size:13px}
@@ -21,52 +29,67 @@ button,select{font:inherit;color:var(--ink);background:var(--paper);border:1px s
 button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
 .bar{display:flex;gap:8px;align-items:center;padding:0 18px 12px;flex-wrap:wrap}
 .bar b{min-width:150px;text-align:center;letter-spacing:.06em}
-.wrap{overflow-x:auto;padding:0 18px 40px}
-.spread{min-width:920px;max-width:1500px;margin:0 auto;background:var(--paper);border-radius:18px;box-shadow:0 6px 24px rgba(0,0,0,.14);padding:20px 22px;position:relative}
-.spread.two{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.wrap{overflow-x:auto;padding:0 18px 90px}
+.spread{min-width:920px;max-width:1500px;margin:0 auto;background:var(--paper);border-radius:18px;box-shadow:0 6px 24px rgba(0,0,0,.14);padding:20px 22px}
+.spread.two{display:grid;grid-template-columns:1fr 1fr}
+.spread.two.nv{grid-template-columns:1.3fr 1fr;min-width:1100px}
 .spread.two>.pg{padding:0 14px}
 .spread.two>.pg+.pg{border-left:1px solid var(--line)}
 .lab{font-size:10px;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
-textarea,input.t{width:100%;border:0;background:transparent;color:var(--ink);font-family:var(--hand);font-size:17px;line-height:1.25;resize:none;outline:0;padding:2px 4px;display:block}
-textarea:focus,input.t:focus{background:var(--soft)}
+input.t{width:100%;border:0;background:transparent;color:var(--ink);font-family:var(--hand);font-size:17px;outline:0;padding:2px 4px;display:block}
+input.t:focus{background:var(--soft)}
+.ed{outline:0;font-family:var(--hand);font-size:17px;line-height:1.25;padding:2px 4px;word-break:break-word;overflow:auto;white-space:pre-wrap}
+.ed:focus{background-color:var(--soft)}
+.ed:empty:before{content:attr(data-ph);color:var(--mute);opacity:.6;pointer-events:none}
+.dn{cursor:pointer;display:inline-block;min-width:22px;height:22px;line-height:19px;text-align:center;border-radius:50%;border:1.5px solid transparent;font-style:normal}
+.dn.on{border-color:#d6453d;color:#d6453d!important}
 /* timeline */
 .tl{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line)}
 .tl .h{text-align:center;padding:8px 0;border-bottom:1px solid var(--line);border-left:1px solid var(--line)}
 .tl .c{display:flex;align-items:center;border-bottom:1px solid var(--soft);border-left:1px solid var(--line);min-height:26px}
-.tl .c i{font-style:normal;font-size:9px;color:var(--mute);width:16px;text-align:center;flex:none}
+.tl .c i{font-size:9px;color:var(--mute);width:17px;min-width:0;height:17px;line-height:14px;flex:none}
 .tl .c.x{background:repeating-linear-gradient(45deg,transparent 0 4px,var(--soft) 4px 5px)}
 .tl .c input{font-size:15px;padding:0 2px}
-/* calendar-like grids */
+/* grids */
 .cal{display:grid;grid-template-columns:1.1fr repeat(7,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.cal .h{padding:8px 6px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);display:flex;justify-content:space-between;color:var(--mute);font-size:10px;letter-spacing:.08em}
+.cal .h{padding:8px 6px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:10px;letter-spacing:.08em}
 .cal .h:first-child{border-left:0}
 .cal .h:nth-child(5){border-left:2px solid var(--line)}
 .cal .cell,.cal .side{border-left:1px solid var(--line);border-bottom:1px solid var(--line);position:relative}
-.cal .side{border-left:0}
+.cal .side{border-left:0;display:flex;flex-direction:column}
+.side .ed{flex:1;min-height:100px;font-size:18px}
 .cal .cell.sp{border-left:2px solid var(--line)}
 .cal .cell.off{background:var(--soft);opacity:.5}
-.cal .n{position:absolute;top:4px;right:6px;font-size:10px;color:var(--mute)}
-.cal .cell.today .n{background:var(--accent);color:var(--accent-ink);border-radius:9px;padding:0 6px;font-weight:700}
-.mcell textarea{height:104px;padding-top:18px}
-.side textarea{height:100%;min-height:100px;font-size:18px}
-.dash textarea{height:135px;background-image:repeating-linear-gradient(transparent 0 26px,var(--line) 26px 27px);background-size:100% 27px;line-height:27px;font-size:16px;padding:0 4px}
-.dash textarea:focus{background-color:var(--soft)}
+.cal .n{position:absolute;top:3px;right:5px;font-size:10px;color:var(--mute)}
+.cal .cell.today .n{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.mcell .ed{height:104px;padding-top:22px}
 .dash .cell{border-bottom:1px solid var(--mute)}
-.secname{width:100%;font-weight:700;font-size:13px;letter-spacing:.04em;font-family:inherit;padding:8px 6px 0}
+.dash .side{border-bottom:1px solid var(--mute)}
+.dash .cell .ed{height:135px;background-image:repeating-linear-gradient(transparent 0 26px,var(--line) 26px 27px);background-size:100% 27px;line-height:27px;font-size:16px;padding:0 4px}
+.dash .h .dn{font-family:var(--hand);font-size:15px;color:var(--ink)}
+.secname{font-weight:700;font-size:13px;letter-spacing:.04em;font-family:inherit!important;padding:8px 6px 2px!important}
+.dash .last{border-bottom:0}
 /* navigation */
-.blk{border-top:1px solid var(--line);padding:6px 0 14px}
+.blk{border-top:1px solid var(--line);padding:6px 0 10px}
 .two2{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
-.two2>div{display:flex;align-items:center;gap:6px;padding:4px 6px;border-bottom:0}
+.two2>div{display:flex;align-items:center;gap:6px;padding:2px 6px}
 .two2>div input{flex:1}
-.trk{display:grid;grid-template-columns:repeat(31,1fr) 1.9fr;border-top:1px solid var(--line);margin-top:6px}
+.trk{display:grid;grid-template-columns:repeat(31,1fr) 2.2fr;border-top:1px solid var(--line);margin-top:6px}
 .trk div{border-left:1px solid var(--soft);text-align:center;font-size:9px;color:var(--mute);padding-top:2px}
-.trk button{border:0;border-left:1px solid var(--soft);border-radius:0;background:transparent;height:24px;padding:0;font-size:15px;color:var(--accent-ink)}
-.trk .tot{font-size:13px;font-family:var(--hand);color:var(--ink);text-align:center;border-left:1px solid var(--soft);line-height:24px}
+.trk button{border:0;border-left:1px solid var(--soft);border-top:1px solid var(--soft);border-radius:0;background:transparent;width:100%;min-width:0;aspect-ratio:1;padding:0;font-size:14px;line-height:1;color:var(--accent-ink)}
+.trk .tot{font-size:15px;font-family:var(--hand);color:var(--ink);display:flex;align-items:center;justify-content:center;border-top:1px solid var(--soft);padding:0}
 .rv{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
 .rv .q{padding:8px 8px 4px;border-bottom:1px solid var(--line);border-left:1px solid var(--line)}
 .rv .q:nth-child(odd){border-left:0}
-.rv .q textarea{height:140px}
+.rv .q .ed{height:140px}
 .rv .q .lab{text-transform:none;letter-spacing:0;line-height:1.4;margin-bottom:3px;min-height:28px}
+/* free note */
+.nt{min-height:640px;font-size:18px;line-height:22px;padding:0 4px;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px;background-position:4px 11px}
+/* toolbar */
+#fmt{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--paper);border:1px solid var(--line);border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.2);padding:7px 12px;display:flex;gap:7px;align-items:center;z-index:20}
+#fmt[hidden]{display:none}
+#fmt button{width:28px;height:28px;padding:0;border-radius:50%;line-height:1;font-weight:700;font-size:13px}
+#fmt i{width:1px;height:20px;background:var(--line)}
 .hint{text-align:center;color:var(--mute);font-size:11px;padding:0 18px 24px}
 </style>
 </head>
@@ -77,11 +100,14 @@ textarea:focus,input.t:focus{background:var(--soft)}
 </header>
 <div class="bar" id="bar"></div>
 <div class="wrap"><div id="app"></div></div>
-<div class="hint">입력한 내용은 이 브라우저에 자동 저장돼요. 표 안을 눌러 바로 적어보세요.</div>
+<div class="hint">글자를 길게 눌러 선택하면 아래에 형광펜·글자색 도구가 떠요. 날짜 숫자를 누르면 동그라미가 쳐져요. 내용은 이 브라우저에 자동 저장돼요.</div>
+<div id="fmt" hidden></div>
 <script>
 const MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
 const DOW=['MON','TUE','WED','THU','FRI','SAT','SUN'];
-const TABS=[['tl','365 TIMELINE'],['mo','MONTHLY'],['nv','NAVIGATION'],['wk','WEEKLY']];
+const TABS=[['tl','365 TIMELINE'],['mo','MONTHLY'],['nv','NAVIGATION'],['wk','WEEKLY'],['nt','FREE NOTE']];
+const SECS=['① Study','② Work','③ Routine'];
+const HL=['#fff3a8','#ffd6dc','#ffe0bd','#d6ecc4','#cfe4f5'];
 const Q=['이번 달에 감사했던 일 3가지를 적어보세요.','이번 달에 잘했던 것 중, 다음 달에도 꾸준히 이어가고 싶은 것은 무엇인가요?','이번 달 계획 중 잘 이루어진 것과 아쉬움이 남는 것은 무엇인가요?','이번 달의 아쉬움을 반복하지 않기 위해, 다음 달에는 무엇을 바꿔야 할까요?','이번 달에 예상하지 못했던 변화나 새롭게 발견한 것이 있나요?','다음 달 가장 이루고 싶은 목표를 정하고, 해야 할 일의 우선순위를 정해보세요.'];
 let D={};
 try{D=JSON.parse(localStorage.getItem('osplanner')||'{}')||{}}catch(e){D={}}
@@ -93,16 +119,19 @@ function mondayOf(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());
 const iso=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 const dim=(y,m)=>new Date(y,m+1,0).getDate();
 const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const ta=(k,ph)=>`<textarea data-k="${k}" spellcheck="false"${ph?` placeholder="${ph}"`:''}>${esc(D[k])}</textarea>`;
-const inp=(k,cls)=>`<input class="t ${cls||''}" data-k="${k}" spellcheck="false" value="${esc(D[k]).replace(/"/g,'&quot;')}">`;
+const html=v=>!v?'':v.includes('<')?v:esc(v).replace(/\n/g,'<br>');
+const ed=(k,ph,cls)=>`<div class="ed ${cls||''}" contenteditable="true" data-k="${k}" data-ph="${ph||''}" spellcheck="false">${html(D[k])}</div>`;
+const inp=k=>`<input class="t" data-k="${k}" spellcheck="false" value="${esc(D[k]).replace(/"/g,'&quot;')}">`;
+const dn=(k,txt,cls,tag)=>`<${tag||'span'} class="dn ${cls||''}${D[k]?' on':''}" data-o="${k}">${txt}</${tag||'span'}>`;
 const isToday=(y,m,d)=>now.getFullYear()==y&&now.getMonth()==m&&now.getDate()==d;
+const isW=v=>v=='wk'||v=='nt';
 
 function timeline(){
-  const page=(a)=>{let h='<div class="tl">';
+  const page=a=>{let h='<div class="tl">';
     for(let m=a;m<a+6;m++)h+=`<div class="h lab">${MON[m]}</div>`;
     for(let d=1;d<=31;d++)for(let m=a;m<a+6;m++){
       if(d>dim(S.y,m))h+='<div class="c x"></div>';
-      else h+=`<div class="c"><i>${d}</i>${inp(`t:${S.y}:${m}:${d}`)}</div>`}
+      else h+=`<div class="c">${dn(`ot:${S.y}:${m}:${d}`,d,'','i')}${inp(`t:${S.y}:${m}:${d}`)}</div>`}
     return h+'</div>'};
   return `<div class="spread two"><div class="pg">${page(0)}</div><div class="pg">${page(6)}</div></div>`}
 
@@ -110,61 +139,78 @@ function monthly(){
   const y=S.y,m=S.m,off=(new Date(y,m,1).getDay()+6)%7,n=dim(y,m),rows=Math.ceil((off+n)/7);
   let h=`<div class="spread"><div class="cal"><div class="h"><span>${MON[m]} ${y}</span></div>`;
   DOW.forEach(d=>h+=`<div class="h">${d}</div>`);
-  h+=`<div class="side" style="grid-row:2 / span ${rows}">${ta(`memo:${y}:${m}`,'이번 달 to-do / 메모')}</div>`;
+  h+=`<div class="side" style="grid-row:2 / span ${rows}">${ed(`memo:${y}:${m}`,'이번 달 to-do / 메모')}</div>`;
   for(let i=0;i<rows*7;i++){
-    const d=i-off+1,ok=d>=1&&d<=n,c=i%7;
-    h+=`<div class="cell mcell${c==3?' sp':''}${ok?'':' off'}${ok&&isToday(y,m,d)?' today':''}">${ok?`<span class="n">${d}</span>`+ta(`mo:${y}:${m}:${d}`):''}</div>`}
+    const d=i-off+1,ok=d>=1&&d<=n;
+    h+=`<div class="cell mcell${i%7==3?' sp':''}${ok?'':' off'}${ok&&isToday(y,m,d)?' today':''}">${ok?dn(`o:${y}:${m}:${d}`,d,'n')+ed(`mo:${y}:${m}:${d}`):''}</div>`}
   return h+'</div></div>'}
 
 function nav(){
   const y=S.y,m=S.m;
   let L=`<div class="pg"><div class="lab" style="padding:4px 6px 8px">MONTHLY NAVIGATION · ${MON[m]} ${y}</div>`;
   for(let b=0;b<4;b++){
-    const k=f=>`n:${y}:${m}:${b}:${f}`;let tot=0,t='';
-    for(let d=1;d<=31;d++){const on=D[`c:${y}:${m}:${b}:${d}`];if(on&&d<=dim(y,m))tot++;t+=`<button data-c="${b}:${d}"${d>dim(y,m)?' disabled style="opacity:.2"':''}>${on?'○':''}</button>`}
-    let hd='';for(let d=1;d<=31;d++)hd+=`<div>${d}</div>`;
+    const k=f=>`n:${y}:${m}:${b}:${f}`;let tot=0,t='',hd='';
+    for(let d=1;d<=31;d++){const on=D[`c:${y}:${m}:${b}:${d}`];if(on&&d<=dim(y,m))tot++;hd+=`<div>${d}</div>`;
+      t+=`<button data-c="${b}:${d}"${d>dim(y,m)?' disabled style="opacity:.2"':''}>${on?'○':''}</button>`}
     L+=`<div class="blk"><div class="two2"><div><span class="lab">MAIN GOAL :</span>${inp(k('g'))}</div><div><span class="lab">ROUTINE :</span>${inp(k('r'))}</div></div>
     <div class="two2"><div><span class="lab">TOOLS / PREPARATION :</span>${inp(k('t'))}</div><div><span class="lab">BACKUP ACTION :</span>${inp(k('b'))}</div></div>
     <div class="trk">${hd}<div>TOTAL</div>${t}<div class="tot" id="tot${b}">${tot}</div></div></div>`}
   L+='</div>';
   let R=`<div class="pg"><div class="two2" style="border:0"><div class="lab">REVIEW</div><div class="lab">NEXT STEPS</div></div><div class="rv">`;
-  Q.forEach((q,i)=>{const col=i%2?i:i; R+=`<div class="q"><div class="lab">${q}</div>${ta(`rv:${y}:${m}:${i}`)}</div>`});
-  R+='</div></div>';
-  return `<div class="spread two">${L}${R}</div>`}
+  Q.forEach((q,i)=>{R+=`<div class="q"><div class="lab">${q}</div>${ed(`rv:${y}:${m}:${i}`)}</div>`});
+  return `<div class="spread two nv">${L}${R}</div></div>`}
 
 function weekly(){
-  const w=S.w,secs=['work','contents','routine'];
-  const wk=iso(w);
-  const mname=w.toLocaleString('en',{month:'long'});
+  const w=S.w,wk=iso(w),mname=w.toLocaleString('en',{month:'long'});
   let h=`<div class="spread"><div class="cal dash"><div class="h" style="font-family:var(--hand);font-size:17px;color:var(--ink);letter-spacing:0">${mname}</div>`;
-  for(let i=0;i<7;i++){const d=new Date(w);d.setDate(w.getDate()+i);h+=`<div class="h"><span>${DOW[i]}</span><span style="font-family:var(--hand);font-size:15px;color:var(--ink)">${d.getDate()}</span></div>`}
-  secs.forEach((s,si)=>{
-    h+=`<div class="side" style="border-bottom:${si==2?'0':'1px solid var(--mute)'}"><input class="t secname" data-k="sec:${si}" value="${esc(D['sec:'+si]||['① Work','② Contents','③ Routine'][si])}"><div style="height:calc(100% - 34px)">${ta(`wl:${wk}:${si}`,'이번 주 목표 / 중요 일정')}</div></div>`;
-    for(let i=0;i<7;i++)h+=`<div class="cell${i==3?' sp':''}" style="${si==2?'border-bottom:0':''}">${ta(`w:${wk}:${i}:${si}`)}</div>`});
+  for(let i=0;i<7;i++){const d=new Date(w);d.setDate(w.getDate()+i);h+=`<div class="h"><span>${DOW[i]}</span>${dn(`ow:${wk}:${i}`,d.getDate())}</div>`}
+  SECS.forEach((s,si)=>{
+    const last=si==2?' last':'';
+    h+=`<div class="side${last}"><input class="t secname" data-k="sec:${si}" value="${esc(D['sec:'+si]||s)}">${ed(`wl:${wk}:${si}`,'이번 주 목표 / 중요 일정')}</div>`;
+    for(let i=0;i<7;i++)h+=`<div class="cell${i==3?' sp':''}${last}">${ed(`w:${wk}:${i}:${si}`)}</div>`});
   return h+'</div></div>'}
 
+function note(){const wk=iso(S.w);
+  return `<div class="spread two"><div class="pg">${ed(`fn:${wk}:0`,'이번 주에 해야 할 일을 자유롭게 적어두세요','nt')}</div><div class="pg">${ed(`fn:${wk}:1`,'','nt')}</div></div>`}
+
 function bar(){
-  const bt=document.getElementById('bar');
   const yrs=[];for(let y=now.getFullYear()-1;y<=now.getFullYear()+2;y++)yrs.push(`<option${y==S.y?' selected':''}>${y}</option>`);
-  let h='';
+  let h;
   if(S.view=='tl')h=`<select id="ys">${yrs}</select>`;
-  else if(S.view=='wk'){const e=new Date(S.w);e.setDate(e.getDate()+6);h=`<button data-go="-7">‹</button><b>${S.w.getFullYear()}.${S.w.getMonth()+1}.${S.w.getDate()} – ${e.getMonth()+1}.${e.getDate()}</b><button data-go="7">›</button><button data-go="0">이번 주</button>`}
+  else if(isW(S.view)){const e=new Date(S.w);e.setDate(e.getDate()+6);h=`<button data-go="-7">‹</button><b>${S.w.getFullYear()}.${S.w.getMonth()+1}.${S.w.getDate()} – ${e.getMonth()+1}.${e.getDate()}</b><button data-go="7">›</button><button data-go="0">이번 주</button>`}
   else h=`<button data-go="-1">‹</button><b>${S.y} · ${MON[S.m]}</b><button data-go="1">›</button><button data-go="0">이번 달</button><select id="ys">${yrs}</select>`;
-  bt.innerHTML=h;
+  document.getElementById('bar').innerHTML=h;
   const ys=document.getElementById('ys');if(ys)ys.onchange=()=>{S.y=+ys.value;render()}}
 
 function render(){
   document.getElementById('tabs').innerHTML=TABS.map(([k,l])=>`<button class="${S.view==k?'on':''}" data-v="${k}">${l}</button>`).join('');
   bar();
-  document.getElementById('app').innerHTML={tl:timeline,mo:monthly,nv:nav,wk:weekly}[S.view]()}
+  document.getElementById('app').innerHTML={tl:timeline,mo:monthly,nv:nav,wk:weekly,nt:note}[S.view]()}
 
-document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){D[k]=e.target.value;save()}});
+/* highlighter / text color toolbar */
+const fmt=document.getElementById('fmt');
+fmt.innerHTML=HL.map(c=>`<button data-hl="${c}" style="background:${c}" title="형광펜"></button>`).join('')+'<button data-hl="x" title="형광펜 지우기">✕</button><i></i><button data-fc="k">A</button><button data-fc="#d6453d" style="color:#d6453d">A</button><button data-fc="#2f62c9" style="color:#2f62c9">A</button>';
+const selEd=()=>{const s=getSelection();if(!s.rangeCount||s.isCollapsed)return null;const n=s.anchorNode,el=n&&(n.nodeType==1?n:n.parentElement);return el&&el.closest('.ed')};
+document.addEventListener('selectionchange',()=>{fmt.hidden=!selEd()});
+['mousedown','pointerdown','touchstart'].forEach(ev=>fmt.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
+fmt.addEventListener('click',e=>{
+  const b=e.target.closest('button');const el=selEd();if(!b||!el)return;
+  document.execCommand('styleWithCSS',false,true);
+  if(b.dataset.hl)document.execCommand('hiliteColor',false,b.dataset.hl=='x'?'transparent':b.dataset.hl);
+  else document.execCommand('foreColor',false,b.dataset.fc=='k'?getComputedStyle(document.body).color:b.dataset.fc);
+  D[el.dataset.k]=el.innerHTML;save()});
+
+document.addEventListener('input',e=>{const t=e.target,k=t.dataset&&t.dataset.k;if(!k)return;
+  D[k]=t.classList.contains('ed')?(t.textContent.trim()?t.innerHTML:''):t.value;save()});
+document.addEventListener('paste',e=>{const t=e.target.closest&&e.target.closest('.ed');if(!t)return;e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))});
 document.addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
+  const o=e.target.closest('[data-o]');
+  if(o){const k=o.dataset.o;D[k]=!D[k];o.classList.toggle('on',!!D[k]);save();return}
+  const b=e.target.closest('button');if(!b||b.closest('#fmt'))return;
   if(b.dataset.v){S.view=b.dataset.v;render()}
   else if(b.dataset.go!==undefined){
     const g=+b.dataset.go;
-    if(S.view=='wk'){if(g==0)S.w=mondayOf(new Date());else{S.w=new Date(S.w);S.w.setDate(S.w.getDate()+g)}}
+    if(isW(S.view)){if(g==0)S.w=mondayOf(new Date());else{S.w=new Date(S.w);S.w.setDate(S.w.getDate()+g)}}
     else{if(g==0){S.y=now.getFullYear();S.m=now.getMonth()}else{S.m+=g;if(S.m<0){S.m=11;S.y--}if(S.m>11){S.m=0;S.y++}}}
     render()}
   else if(b.dataset.c){
